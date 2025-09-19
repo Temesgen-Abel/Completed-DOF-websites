@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset='UTF-8'>
+  <meta name = "author" content="Temesgen Abelneh">
+  <meta name="descritption" content="Hello, this is DOF Company that works on food industry to avoid adultrated and unethical food processing!">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOF.com</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div id="header">  
+<div class ="container"> 
+<nav>
+ <img src="DOF.jpg" alt="DOFF" width="800" height="200" loading="lazy">
+ 
+    <h1>Welcome to <abbr title="Digitalization of Natural food processing & selling">DOF</abbr> Company</h1>
+
+     <a href="#home">Home</a><br>
+     <a href="about.html">About</a><br>
+     <a href="Purchase">click to buy</a><br>
+     <a href="#products"> Products</a><br>
+     <a href="#coderGenerator">Code Generator</a><br>
+     <a href="#contact">Contact</a><br>
+     <a href="Detecting.html">Originality check</a>
+  </nav>
+</div>
+</div>
+  <main>
+    <div>
+    <section id="home">
+      <h2>Home</h2>
+      <p>This is the home section of DOF website.</p>
+    </section>
+    <section id="click to buy">
+      <h1>Available products</h1>
+      <form action="" method="post">
+        <fieldset>
+          <legend>DOF, always committed to your satisfaction</legend>
+      <p>
+        <label for="productName">Product Name</label>
+        <select name="productName" id="productName">
+        <option value="color" canvas ="picture">
+          <option value="teff" color="rgb">teff</option>
+          <option value="honey"color="rgb">Honey</option>
+          <option value="butter"color="rgb">Butter</option>
+          <option value="shiro"color="rgb">shiro</option>
+          <option value="berbere"color="rgb">mitin berbere</option>
+      </option>
+      </select>
+      <p>
+        <label for="RGB">colors</label>
+        <select name ="rgb"> id = "color" </select>
+        <input type="color" name="rgb" id="rgb"required>
+        <input type ="camera" name = "camera" id="camera">
+      </p>
+      </p>
+      <p>
+        <label for="quantity">amount you want</label>
+        <input type="text" name="number" id="quantity" placeholder="5 killo"outocomplet="on" required>
+      </p>
+        
+        <p>
+          <label for="price">price</label>
+        <input type="text" name="birr" id="price" placeholder="200 birr"outocomplet="on" required>
+      
+      </p>
+        
+        </p>
+      </fieldset>
+       <button type="button">submit</button> 
+       <button type="reset">reset</button>
+      <br>
+      <fieldset>
+        <!--<legend>level of your satisfaction</legend>
+       <p>
+        <input type="checkbox" name="your comment about our service" id="comment">
+        <label for="good">satisfied</label>
+       </p>
+       <p><input type="checkbox">
+        <label for="very good">I am very satisfied</label>
+      </p>
+      <p>
+       <input type="checkbox" name="satisfaction" id="satisfaction">
+       <label for="bad">I am not satisfied</label> <br>
+        <label for="message">write your comment here</label>
+        <textarea name="comment" id="comment" cols="30" raw="20" placeholder= "type your comment here"> </textarea>
+   
+        <p>
+          <button type="submit">submit</button>
+        </p>
+        <mark>
+          <br>
+          <small>
+      <notice> your comment is valuable to improve our service as well as our product therefore your comment expected to be genuine and true experience</notice>
+        </mark>
+      </small>
+      -->
+  </fieldset>
+    </p>
+      </form>
+     
+      <p> </p>
+    </form>
+    </section>
+   <section id="products">
+    <h2> Product Itemes</h2>
+    <dl>
+      <dt> Honey</dt>
+      <dd> it will be dirrectly sourced just from the bee keepers in order to avoid any problemes associated with honey adulteration</dd>
+      <dt>Butter</dt>
+      <dd>after sorced directly from the farmers, it will going to be spiced with high quality keeping its sweety</dd>
+    </dl>
+    <aside>
+      <details>
+        <summary>
+          <mark>What would happen if the product found to be fake or suspected to adultrated one?</mark> 
+        </summary>
+        <P> 
+          <b>customer has the right to return the suspected product with in 24 hours since the time
+          bought the product with some conditions.</b>
+        </P>
+      </details>
+    </aside>
+  </section>
+    <section id="product-registration">
+      <h2><abbr title="Product Identification" >PI</abbr></h2>
+    
+        <form id="PI" method="POST" action="/api/products">
+          <input type="text" name="name" placeholder="Product Name" required>
+          <textarea name="description" placeholder="Description" required></textarea>
+          <input type="number" name="quantity" placeholder="Quantity" required>
+          <input type="number" name="price" placeholder="Price" required>
+          <select name="color" required>
+              <option value="">Select Color</option>
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+              <option value="blue">Blue</option>
+              <!-- Add more colors as needed -->
+          </select>
+          <button type="submit">Register Product</button>
+      </form>
+        <h1>Product Code Generator</h1>
+        <button onclick="generateProductCode()">Generate Product Code</button>
+        <h2>Generated Product Code:</h2>
+        <div id="codeOutput"></div>
+        </section>
+        </div>
+  </main>
+  <section>
+ <script> 
+    function generateProductCode(DOF) {
+  
+        const codeLength = 8; 
+        let productCode = 'DOF';
+
+        for (let i = 0; i < codeLength; i++) {
+            productCode += Math.floor(Math.random() * 10); // Generate digits 0-9
+        }
+        document.getElementById('codeOutput').textContent = Product Code: ${DOF};
+        function saveCodeToServer(code) {
+fetch('https://your-server.com/api/save-code', {
+method: 'POST',
+headers: {
+    'Content-Type': 'application/json',
+},
+body: JSON.stringify({ code: code }),
+})
+.then(response => response.json())
+.then(data => {
+console.log('Success:', data);
+})
+.catch((error) => {
+console.error('Error:', error);
+});
+}
+    }
+  </script>
+</section>
+<section id="contact">
+<h2>Contact</h2>
+<div>
+  <ul>
+   <li> dial <a href="tel:+251913489216">my phone</a></li>
+    <li> <a href="https://www.youtube.com/@temesgenabelneh8343"> get detail on my youtube</a></li>
+   <li><a href="http://abelneht@gmail.com">contact us via gmail</a></li>
+  </ul>
+</div>
+</section>
+    <p> Adress Information .</p>
+     <address> DOF was established in 2024 at Dire Dawa University by a university staff named Temesgen Abelneh<br> The home base of DOF company is Ethiopia, particularly Dire Dawa City Administration.<br> Soon the Company will have further branches throughout the main city of of Ethiopia</address>
+    </body>
+     <footer>
+  <p>© 2023 DOF Company. All rights reserved.</p>
+</footer>
+</html>

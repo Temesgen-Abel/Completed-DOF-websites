@@ -1,0 +1,63 @@
+// script.js
+
+// Function to handle smooth scrolling
+function smoothScroll(target) {
+    const element = document.querySelector(target);
+    if (element) {
+        element.scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Event listener for navigation links
+document.querySelectorAll('nav ul li a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault(); // Prevent default anchor click behavior
+        const targetId = this.getAttribute('href');
+        smoothScroll(targetId);
+    });
+});
+
+// Alert when the page loads
+window.onload = function() {
+    alert("Welcome to the website!");
+};
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("product-registration");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Validate form fields
+        const name = form.name.value.trim();
+        const description = form.description.value.trim();
+        const quantity = parseInt(form.quantity.value);
+        const price = parseFloat(form.price.value);
+        const color = form.color.value;
+
+        if (!name || !description || isNaN(quantity) || isNaN(price) || !color) {
+            alert("Please fill in all fields correctly.");
+            return;
+        }
+
+        // Create product object
+        const product = {
+            name: name,
+            description: description,
+            quantity: quantity,
+            price: price,
+            color: color
+        };
+
+        // Simulate an API call (you can replace this with an actual API call)
+        console.log("Product registered:", product);
+
+        // Show success message
+        alert("Product registered successfully!");
+
+        // Reset the form
+        form.reset();
+    });
+});
+

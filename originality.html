@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Originality Detector</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f1e5e5;
+        }
+        video {
+            width: 400px;
+            height: auto;
+            border: 10px solid #161515;
+        }
+        canvas {
+            display: none; /* Hide the canvas */
+        }
+    </style>
+</head>
+<body>
+    <h1>Detecting...</h1>
+    <video id="video" autoplay></video>
+    <button id="capture">Capture Image</button>
+    <p id="result">Result Display</p>
+
+    <script>
+const video = document.getElementById('video');
+const captureButton = document.getElementById('capture');
+const resultDisplay = document.getElementById('result');
+const canvas = document.createElement('canvas');
+const context = canvas.getContext('2d');
+
+// Access the webcam
+const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    .then(stream => {
+        video.srcObject = stream;
+    })
+    .catch(err => {
+        console.error("Error accessing webcam:", err);
+    });
+
+// Capture the image and analyze the color
+captureButton.addEventListener('click', () => {
+    // Set canvas dimensions to match video
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    // Draw the video frame on the canvas
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Get image data from the canvas
+    const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+
+    // Calculate average color
+    let r = 0, g = 0, b = 0;
+
+    for (let i = 0; i < data.length; i += 4) {
+        r += data[i];     // Red
+        g += data[i + 1]; // Green
+        b += data[i + 2]; // Blue
+    }
+
+    const pixelCount = data.length / 4;
+    r = Math.floor(r / pixelCount);
+    g = Math.floor(g / pixelCount);
+    b = Math.floor(b / pixelCount);
+
+    const avgColor = RGB(${r}, ${g}, ${b});
+    resultDisplay.textContent = Average Color: ${avgColor};
+
+    // Compare with a target color (e.g., pure red)
+    const targetColor = { r: 255, g: 55, b: 55 }; // RGB for red
+    const threshold = 100; // Adjust as needed
+
+    const difference = Math.sqrt(
+        Math.pow(r - targetColor.r, 2) +
+        Math.pow(g - targetColor.g, 2) +
+        Math.pow(b - targetColor.b, 2)
+    );
+
+    if (difference < threshold) {
+        resultDisplay.textContent += " - Similar to target color.";
+    } else {
+        resultDisplay.textContent += " - Different from target color.";
+    }
+});
+    </script>
+</body>
+</html>
